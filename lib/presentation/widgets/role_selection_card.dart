@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:nasanuera_academy/presentation/pages/star_seller_page.dart';
-import 'package:nasanuera_academy/presentation/pages/mitra_usaha_page.dart'; // tambahkan import ini
+import 'package:nasanuera_academy/presentation/pages/star_member_page.dart';
+import 'package:nasanuera_academy/presentation/pages/star_info_page.dart';
 
 class RoleSelectionCard extends StatelessWidget {
-  final String name;
-  const RoleSelectionCard({super.key, required this.name});
+  const RoleSelectionCard({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -13,77 +12,113 @@ class RoleSelectionCard extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [
-            Color(0xFF3BC9A6), // Emerald Green Light (atas)
-            Color(0xFF159D82), // Teal Green (bawah)
-          ],
+          colors: [Color(0xFF3BC9A6), Color(0xFF159D82)],
         ),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(15),
         boxShadow: const [
-          BoxShadow(color: Colors.black26, blurRadius: 8, offset: Offset(0, 4)),
+          BoxShadow(
+            color: Colors.black26,
+            blurRadius: 10,
+            offset: Offset(0, 6),
+          ),
         ],
       ),
-      padding: const EdgeInsets.all(30),
+      padding: const EdgeInsets.all(28),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Selamat Datang, $name',
-            style: const TextStyle(
+          const Text(
+            'Hi, Star Seller',
+            style: TextStyle(
               color: Colors.white,
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
+              fontSize: 24,
+              fontWeight: FontWeight.w600,
             ),
           ),
           const SizedBox(height: 4),
           const Text(
-            'Temukan Kelas Bisnis Mu!',
-            style: TextStyle(color: Color.fromARGB(179, 255, 255, 255)),
+            'Selamat Datang di Academy Class',
+            style: TextStyle(color: Color(0xFFE0F7F4), fontSize: 14),
           ),
-          const SizedBox(height: 18),
-          Row(
+          const SizedBox(height: 24),
+
+          // Tombol-tombol vertikal
+          Column(
             children: [
-              Expanded(
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: Colors.black,
-                    minimumSize: const Size.fromHeight(60),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.white,
+                  foregroundColor: const Color(0xFF159D82),
+                  minimumSize: const Size.fromHeight(52),
+                  elevation: 4,
+                  alignment: Alignment.centerLeft,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
                   ),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const StarSellerPage(),
+                ),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const StarMemberPage(),
+                    ),
+                  );
+                },
+                child: Row(
+                  children: const [
+                    Icon(Icons.play_circle_fill_rounded, size: 20),
+                    SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'Mulai Belajar',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                       ),
-                    );
-                  },
-                  child: const Text('Star Seller'),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: Colors.black,
-                    minimumSize: const Size.fromHeight(60),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
+              const SizedBox(height: 12),
+              OutlinedButton(
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: Colors.white,
+                  side: const BorderSide(color: Colors.white),
+                  minimumSize: const Size.fromHeight(52),
+                  alignment: Alignment.centerLeft,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
                   ),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const MitraUsahaPage(),
+                ),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const StarInfoPage(),
+                    ),
+                  );
+                },
+                child: Row(
+                  children: const [
+                    Icon(Icons.info_outline, size: 20),
+                    SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'Tentang Star Seller',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                       ),
-                    );
-                  },
-                  child: const Text('Mitra Usaha'),
+                    ),
+                  ],
                 ),
               ),
             ],

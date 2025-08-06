@@ -20,7 +20,7 @@ class _HomePageState extends State<HomePage> {
   @override
   void initState() {
     super.initState();
-    futureVideos = _fetchVideosBySubjectId(2); // GANTI ID sesuai kebutuhan
+    futureVideos = _fetchVideosBySubjectId(2);
   }
 
   Future<List<VideoModel>> _fetchVideosBySubjectId(int subjectId) async {
@@ -34,20 +34,14 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Academy Class'),
-        centerTitle: true,
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        foregroundColor: Colors.black,
-      ),
       backgroundColor: const Color(0xFFF2FFFC),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            RoleSelectionCard(name: 'Zahid'),
+            const SizedBox(height: 50),
+            RoleSelectionCard(),
             const SizedBox(height: 24),
 
             // Toggle Info
@@ -60,7 +54,7 @@ class _HomePageState extends State<HomePage> {
                 ),
                 padding: const EdgeInsets.symmetric(
                   horizontal: 16,
-                  vertical: 20,
+                  vertical: 16,
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -84,16 +78,23 @@ class _HomePageState extends State<HomePage> {
               ),
             ),
 
-            if (_isExpanded)
+            if (_isExpanded) ...[
+              const SizedBox(height: 16),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Image.asset('assets/banner_star.jpg', fit: BoxFit.cover),
+              ),
+              const SizedBox(height: 12),
               const Padding(
-                padding: EdgeInsets.only(top: 12, left: 15, right: 15),
+                padding: EdgeInsets.symmetric(horizontal: 15),
                 child: Text(
-                  'Nasanuera kini menghadirkan fitur Academy, '
-                  'untuk mendukung proses pembelajaran digital secara terstruktur, fleksibel, dan interaktif. Join sekarang untuk mendapatkan video eksklusif lainnya nya...',
-                  style: TextStyle(fontSize: 14, height: 1.6),
+                  'Academy Class adalah program pelatihan eksklusif berupa video dan materi untuk anda para Star Seller yang ingin naik level dalam berbisnis. '
+                  'Pelajari strategi penjualan, pemasaran digital, dan pengembangan usaha langsung dari praktisi dan mentor bisnis yang berpengalaman. ',
+                  style: TextStyle(fontSize: 12, height: 1.5),
                   textAlign: TextAlign.justify,
                 ),
               ),
+            ],
 
             const SizedBox(height: 24),
             const Text(
@@ -120,7 +121,7 @@ class _HomePageState extends State<HomePage> {
                       final index = entry.key;
                       final video = entry.value;
 
-                      // Tampilkan videoCard biasa untuk 2 pertama
+                      // Tampilkan videoCard biasa untuk 3 pertama
                       if (index < 3) {
                         return Padding(
                           padding: const EdgeInsets.only(bottom: 12),
@@ -142,7 +143,7 @@ class _HomePageState extends State<HomePage> {
                         );
                       }
 
-                      // Untuk video ketiga ke atas — efek terkunci
+                      // Untuk video ke-4 ke atas — efek terkunci
                       return Stack(
                         children: [
                           Padding(
